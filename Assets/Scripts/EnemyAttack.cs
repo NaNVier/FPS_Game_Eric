@@ -20,5 +20,7 @@ public class EnemyAttack : MonoBehaviour
 
         //print("Ouch!");
         target.PlayerTakeDamage(damage);
+
+        target.GetComponent<DisplayDamage>().ShowDamageImpact();
     }
 }
