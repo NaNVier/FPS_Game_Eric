@@ -9,13 +9,13 @@ public class EnemyHealth : MonoBehaviour
     // True once the enemy has died. Other scripts check it through IsDead().
     public bool isDead = false;
     // The enemy's collider, which gets turned off when the enemy dies.
-    Collider enemyColl;
+    CapsuleCollider enemyColl;
 
     // Runs once when the object loads.
     void Awake()
     {
         // Grab the collider on this same GameObject.
-        enemyColl = GetComponent<Collider>();
+        enemyColl = GetComponent<CapsuleCollider>();
     }
 
     // Lets other scripts ask whether the enemy is dead.

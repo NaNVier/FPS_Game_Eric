@@ -340,6 +340,8 @@ GameObject:
   - component: {fileID: 3867534105291476210}
   - component: {fileID: 4977392468326320287}
   - component: {fileID: 1124057559990441201}
+  - component: {fileID: 5941141382963017385}
+  - component: {fileID: 595838654517125830}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -583,6 +585,33 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   hitPoints: 100
+--- !u!114 &5941141382963017385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7911475281555737336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c06f2785df0b6fd40a56cb5ce970e72e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DisplayDamage
+  impactCanvas: {fileID: 0}
+  impactTime: 0.3
+--- !u!114 &595838654517125830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7911475281555737336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09b7322a2492c22498726fa1b8f6016f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeathHandler
+  gameOverUI: {fileID: 0}
 --- !u!1 &8208439924033546918
 GameObject:
   m_ObjectHideFlags: 0
@@ -744,7 +773,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1047464458202114, guid: 509dff16c6aa1f140b647832785db7cf, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4807936623768860, guid: 509dff16c6aa1f140b647832785db7cf, type: 3}
       propertyPath: m_LocalPosition.x
@@ -828,6 +857,7 @@ MonoBehaviour:
   muzzelFlash: {fileID: 5986560667869524908}
   hitEffect: {fileID: 100010, guid: bd42a8b9e720b3e4bbbe7537ef205260, type: 3}
   hitEffectLifetime: 0.1
+  ammoText: {fileID: 0}
 --- !u!1001 &929292120985693831
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -917,10 +947,11 @@ MonoBehaviour:
   shotCooldown: 0.5
   ammoType: 1
   ammo: {fileID: 4977392468326320287}
-  damage: 30
+  damage: 4
   muzzelFlash: {fileID: 6684662714095147560}
   hitEffect: {fileID: 100010, guid: bd42a8b9e720b3e4bbbe7537ef205260, type: 3}
   hitEffectLifetime: 0.1
+  ammoText: {fileID: 0}
 --- !u!4 &930666194418818373 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4470321032180674, guid: c40bc3a905313fe47b38976c4606a820, type: 3}
@@ -1227,10 +1258,11 @@ MonoBehaviour:
   shotCooldown: 0.1
   ammoType: 2
   ammo: {fileID: 4977392468326320287}
-  damage: 20
+  damage: 3
   muzzelFlash: {fileID: 5986560667869524908}
   hitEffect: {fileID: 100010, guid: bd42a8b9e720b3e4bbbe7537ef205260, type: 3}
   hitEffectLifetime: 0.1
+  ammoText: {fileID: 0}
 --- !u!114 &5012371575054474656
 MonoBehaviour:
   m_ObjectHideFlags: 0
