@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 7621166845282929174}
   - component: {fileID: 8487720983040069798}
   - component: {fileID: 6132190848306567641}
-  - component: {fileID: 2184518452525427257}
   m_Layer: 0
   m_Name: Shotgun Shell
   m_TagString: Untagged
@@ -2993,7 +2992,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 1243
+  m_VersionIndex: 1255
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -3083,28 +3082,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 252579094449966316}
   m_Mesh: {fileID: 0}
---- !u!64 &2184518452525427257
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 252579094449966316}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
 --- !u!1 &384234396748395991
 GameObject:
   m_ObjectHideFlags: 0
@@ -3118,7 +3095,6 @@ GameObject:
   - component: {fileID: 6658179700916048704}
   - component: {fileID: 9121528997743942329}
   - component: {fileID: 5666833028869436250}
-  - component: {fileID: 6349287680416877609}
   m_Layer: 0
   m_Name: Shotgun Shell (3)
   m_TagString: Untagged
@@ -6098,7 +6074,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 1243
+  m_VersionIndex: 1255
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -6188,28 +6164,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 384234396748395991}
   m_Mesh: {fileID: 0}
---- !u!64 &6349287680416877609
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 384234396748395991}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
 --- !u!1 &4052744346067345951
 GameObject:
   m_ObjectHideFlags: 0
@@ -6221,7 +6175,6 @@ GameObject:
   - component: {fileID: 3027206899102298533}
   - component: {fileID: 4590089029108508854}
   - component: {fileID: 3608071073033647729}
-  - component: {fileID: 1568351889404843077}
   m_Layer: 0
   m_Name: Shell Pickup
   m_TagString: Untagged
@@ -6262,7 +6215,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -6282,27 +6235,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AmmoPickup
   ammoAmount: 5
   ammoType: 1
---- !u!65 &1568351889404843077
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4052744346067345951}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1.0000051}
-  m_Center: {x: 0, y: 0, z: -0.000002502294}
 --- !u!1 &7036233456598117065
 GameObject:
   m_ObjectHideFlags: 0
@@ -6316,7 +6248,6 @@ GameObject:
   - component: {fileID: 2201553641522179458}
   - component: {fileID: 6878291235016701969}
   - component: {fileID: 668948718724624454}
-  - component: {fileID: 4273061558687959889}
   m_Layer: 0
   m_Name: Shotgun Shell (2)
   m_TagString: Untagged
@@ -9296,7 +9227,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 1243
+  m_VersionIndex: 1255
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -9385,26 +9316,4 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7036233456598117065}
-  m_Mesh: {fileID: 0}
---- !u!64 &4273061558687959889
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7036233456598117065}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
   m_Mesh: {fileID: 0}
