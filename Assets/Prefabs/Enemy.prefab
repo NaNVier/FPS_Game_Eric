@@ -98,9 +98,8 @@ MonoBehaviour:
   target: {fileID: 0}
   chaseRange: 20
   turnSpeed: 5
-  sightMask:
-    serializedVersion: 2
-    m_Bits: 1
+  walkSound: {fileID: 8300000, guid: bbad3d21c1f8e5b45a6e910f8d463720, type: 3}
+  walkVolume: 0.5
   eyeHeight: 1.6
   targetHeight: 1
 --- !u!95 &7631251086458296600
@@ -137,7 +136,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1a7a4f578dd72a4abb314485f6a79f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  hitPoints: 12
+  hitPoints: 20
+  botHit: {fileID: 8300000, guid: 5bb5ab9fd7f593248a3b52f5afecfdee, type: 3}
+  botDeath: {fileID: 8300000, guid: d4248c0a22a783e448b62ab3d05904c5, type: 3}
   isDead: 0
 --- !u!114 &30841430456551197
 MonoBehaviour:

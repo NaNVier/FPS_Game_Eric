@@ -71,6 +71,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BatteryPickup
   restoreAngle: 70
   addIntensity: 3
+  pickUp: {fileID: 8300000, guid: 9a7c61da821015141956e4ef3fe08455, type: 3}
 --- !u!1 &4559215117923885278
 GameObject:
   m_ObjectHideFlags: 0

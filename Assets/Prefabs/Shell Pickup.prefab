@@ -6365,6 +6365,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AmmoPickup
   ammoAmount: 5
   ammoType: 1
+  pickUp: {fileID: 8300000, guid: 9a7c61da821015141956e4ef3fe08455, type: 3}
 --- !u!1 &7036233456598117065
 GameObject:
   m_ObjectHideFlags: 0

@@ -6,6 +6,9 @@ public class EnemyHealth : MonoBehaviour
     // How much damage the enemy can take before it dies.
     [SerializeField] float hitPoints = 100f;
 
+    [SerializeField] private AudioClip botHit;
+    [SerializeField] private AudioClip botDeath;
+
     // True once the enemy has died. Other scripts check it through IsDead().
     public bool isDead = false;
     // The enemy's collider, which gets turned off when the enemy dies.
@@ -35,6 +38,8 @@ public class EnemyHealth : MonoBehaviour
             //Destroy(gameObject);
             Die();
         }
+
+        AudioSource.PlayClipAtPoint(botHit, Camera.main.transform.position);
     }
 
     private void Die()
@@ -49,6 +54,8 @@ public class EnemyHealth : MonoBehaviour
         enemyColl.enabled = false;
 
         GetComponent<Animator>().SetTrigger("die");
+
+        AudioSource.PlayClipAtPoint(botDeath, Camera.main.transform.position);
     }
     // Students add Die() in Week 16.
 }

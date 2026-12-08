@@ -28,6 +28,9 @@ public class Weapon : MonoBehaviour
     [SerializeField] float hitEffectLifetime = 0.1f;
     [SerializeField] TextMeshProUGUI ammoText;
 
+    AudioSource audioSource;
+    [SerializeField] AudioClip protoShoot;
+
     // Runs once when the object loads.
     void Awake()
     {
@@ -87,6 +90,8 @@ public class Weapon : MonoBehaviour
             PlayMuzzleFlash();
 
             ammo.ReduceCurrentAmmo(ammoType);
+
+            AudioSource.PlayClipAtPoint(protoShoot, Camera.main.transform.position);
 
             //play shoot sound script here
         }

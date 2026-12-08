@@ -19,23 +19,43 @@ public class Enemy_AI : MonoBehaviour
 
     EnemyHealth health;
 
+    //AI code help
+    [Header("Audio")]
+    [SerializeField] AudioClip walkSound;
+    [SerializeField] float walkVolume = 0.5f;
+
+    AudioSource walkSource;
+
     void Start()
     {
         nma = GetComponent<NavMeshAgent>();
 
         health = GetComponent<EnemyHealth>();
+
+        //Ai code help
+        walkSource = gameObject.AddComponent<AudioSource>();
+        walkSource.clip = walkSound;
+        walkSource.loop = true;
+        walkSource.playOnAwake = false;
+        walkSource.spatialBlend = 1f;                // 3D sound
+        walkSource.minDistance = 2f;
+        walkSource.maxDistance = 20f;
+        walkSource.volume = walkVolume;
+        walkSource.pitch = Random.Range(0.9f, 1.1f); // variety between enemies
     }
 
     void Update()
     {
+        //Ai code help
         if (health.isDead)
         {
+            walkSource.Stop();
             enabled = false;
-
             nma.enabled = false;
-
             return;
         }
+
+        HandleFootsteps();
 
         distanceToTarget = Vector3.Distance(target.position, transform.position);
 
@@ -99,6 +119,20 @@ public class Enemy_AI : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, chaseRange);
     }
 
+    //Ai code help
+    private void HandleFootsteps()
+    {
+        bool isMoving = nma.enabled && nma.velocity.magnitude > 0.5f;
+
+        if (isMoving)
+        {
+            if (!walkSource.isPlaying) walkSource.Play();
+        }
+        else if (walkSource.isPlaying)
+        {
+            walkSource.Stop();
+        }
+    }
 
     //AI Code Help          
     // include Player + terrain/walls, exclude the enemy's own layer

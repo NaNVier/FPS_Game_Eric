@@ -72,6 +72,11 @@ namespace StarterAssets
 		private StarterAssetsInputs _input;
 		private GameObject _mainCamera;
 
+		AudioSource audioSource;
+		[SerializeField] AudioClip jumpSound;
+		AudioSource walkSource;
+		[SerializeField] AudioClip walkSound;
+ 
 		private const float _threshold = 0.01f;
 
 		private bool IsCurrentDeviceMouse
@@ -101,12 +106,20 @@ namespace StarterAssets
 			_input = GetComponent<StarterAssetsInputs>();
 #if ENABLE_INPUT_SYSTEM
 			_playerInput = GetComponent<PlayerInput>();
+			audioSource = GetComponent<AudioSource>();
+
+			// AI code help
+            walkSource = gameObject.AddComponent<AudioSource>();
+            walkSource.clip = walkSound;
+            walkSource.loop = true;
+            walkSource.playOnAwake = false;
+            walkSource.volume = 0.4f;
 #else
 			Debug.LogError( "Starter Assets package is missing dependencies. Please use Tools/Starter Assets/Reinstall Dependencies to fix it");
 #endif
 
-			// reset our timeouts on start
-			_jumpTimeoutDelta = JumpTimeout;
+            // reset our timeouts on start
+            _jumpTimeoutDelta = JumpTimeout;
 			_fallTimeoutDelta = FallTimeout;
 		}
 
@@ -115,7 +128,8 @@ namespace StarterAssets
 			JumpAndGravity();
 			GroundedCheck();
 			Move();
-		}
+            HandleFootsteps();
+        }
 
 		private void LateUpdate()
 		{
@@ -198,7 +212,26 @@ namespace StarterAssets
 			_controller.Move(inputDirection.normalized * (_speed * Time.deltaTime) + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
 		}
 
-		private void JumpAndGravity()
+		//Ai code help
+        private void HandleFootsteps()
+        {
+            float horizontalSpeed = new Vector3(_controller.velocity.x, 0f, _controller.velocity.z).magnitude;
+            bool isWalking = Grounded && _input.move != Vector2.zero && horizontalSpeed > 0.5f;
+
+            if (isWalking)
+            {
+                // Faster footsteps when sprinting
+                walkSource.pitch = _input.sprint ? 1.3f : 1.0f;
+
+                if (!walkSource.isPlaying) walkSource.Play();
+            }
+            else if (walkSource.isPlaying)
+            {
+                walkSource.Stop();
+            }
+        }
+
+        private void JumpAndGravity()
 		{
             //Ai codeing help
             // Hit something above us: kill upward velocity so we start falling immediately
@@ -223,14 +256,17 @@ namespace StarterAssets
 				{
 					// the square root of H * -2 * G = how much velocity needed to reach desired height
 					_verticalVelocity = Mathf.Sqrt(JumpHeight * -2f * Gravity);
-				}
+                    audioSource.PlayOneShot(jumpSound, .07f);
+                }
 
 				// jump timeout
 				if (_jumpTimeoutDelta >= 0.0f)
 				{
 					_jumpTimeoutDelta -= Time.deltaTime;
 				}
-			}
+
+                
+            }
 			else
 			{
 				// reset the jump timeout timer

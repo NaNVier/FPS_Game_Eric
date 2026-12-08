@@ -4,6 +4,8 @@ using UnityEngine;
 public class DeathHandler : MonoBehaviour
 {
     [SerializeField] Canvas gameOverUI;
+
+    [SerializeField] private AudioClip playerDeath;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -12,6 +14,8 @@ public class DeathHandler : MonoBehaviour
 
     public void ProcessDeath()
     {
+        AudioSource.PlayClipAtPoint(playerDeath, Camera.main.transform.position);
+
         gameOverUI.enabled = true;
 
         Time.timeScale = 0;
