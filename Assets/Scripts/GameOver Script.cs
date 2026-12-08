@@ -11,12 +11,12 @@ public class GameOverScript : MonoBehaviour
 
         Cursor.visible = false;
 
-        SceneManager.LoadScene(0);
+        SceneManager.LoadScene(1);
     }
 
-    public void QuitGame()
+    public void MainMenu()
     {
-        Application.Quit();
+        SceneManager.LoadScene(0);
     }
 
 

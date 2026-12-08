@@ -6,7 +6,10 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Terrain.unity
+    path: Assets/Scenes/Main Menu.unity
+    guid: e9ef07e1a1bd76e4c8bc8422eec70823
+  - enabled: 1
+    path: Assets/Scenes/Protolaser.unity
     guid: 709069066bd4d5447839ac7cb00c8fdd
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
