@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Experimental.GlobalIllumination;
 
 // Tracks an enemy's health and whether it's dead.
 public class EnemyHealth : MonoBehaviour
@@ -14,11 +15,16 @@ public class EnemyHealth : MonoBehaviour
     // The enemy's collider, which gets turned off when the enemy dies.
     CapsuleCollider enemyColl;
 
+    //AI code help
+   Light[] childLights; 
+
     // Runs once when the object loads.
     void Awake()
     {
         // Grab the collider on this same GameObject.
         enemyColl = GetComponent<CapsuleCollider>();
+        //Ai code help
+        childLights = GetComponentsInChildren<Light>(true);        
     }
 
     // Lets other scripts ask whether the enemy is dead.
@@ -52,6 +58,12 @@ public class EnemyHealth : MonoBehaviour
         isDead = true;
 
         enemyColl.enabled = false;
+
+        //Ai code help
+        foreach (Light l in childLights)
+        {
+              l.enabled = false;
+        }
 
         GetComponent<Animator>().SetTrigger("die");
 
