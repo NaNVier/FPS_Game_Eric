@@ -96,8 +96,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_AI
   target: {fileID: 0}
-  chaseRange: 5
+  chaseRange: 20
   turnSpeed: 5
+  sightMask:
+    serializedVersion: 2
+    m_Bits: 1
+  eyeHeight: 1.6
+  targetHeight: 1
 --- !u!95 &7631251086458296600
 Animator:
   serializedVersion: 7
@@ -132,7 +137,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1a7a4f578dd72a4abb314485f6a79f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  hitPoints: 10
+  hitPoints: 12
   isDead: 0
 --- !u!114 &30841430456551197
 MonoBehaviour:
@@ -146,7 +151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1fc1f01034664644bc897fa6d551329, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
-  damage: 10
+  damage: 5
 --- !u!1001 &4063855207887508670
 PrefabInstance:
   m_ObjectHideFlags: 0

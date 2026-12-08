@@ -43,7 +43,7 @@ public class Enemy_AI : MonoBehaviour
         {
             EngageTarget();
         }
-        else if(distanceToTarget <= chaseRange)
+        else if (distanceToTarget <= chaseRange && CanSeeTarget())
         {
             isProvoked = true;
         }
@@ -97,5 +97,25 @@ public class Enemy_AI : MonoBehaviour
     {
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, chaseRange);
+    }
+
+
+    //AI Code Help          
+    // include Player + terrain/walls, exclude the enemy's own layer
+    [SerializeField] float eyeHeight = 1.6f;
+    [SerializeField] float targetHeight = 1.0f;
+
+    bool CanSeeTarget()
+    {
+        Vector3 eyePos = transform.position + Vector3.up * eyeHeight;
+        Vector3 targetPos = target.position + Vector3.up * targetHeight;
+        Vector3 dir = targetPos - eyePos;
+
+        if (Physics.Raycast(eyePos, dir.normalized, out RaycastHit hit, chaseRange * 1.5f, ~0, QueryTriggerInteraction.Ignore))
+        {
+            // Only "seen" if the first thing the ray hits is the player
+            return hit.collider.CompareTag("Player");
+        }
+        return false;
     }
 }

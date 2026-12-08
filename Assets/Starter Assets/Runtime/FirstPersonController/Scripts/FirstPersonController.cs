@@ -200,7 +200,14 @@ namespace StarterAssets
 
 		private void JumpAndGravity()
 		{
-			if (Grounded)
+            //Ai codeing help
+            // Hit something above us: kill upward velocity so we start falling immediately
+            if ((_controller.collisionFlags & CollisionFlags.Above) != 0 && _verticalVelocity > 0.0f)
+            {
+                _verticalVelocity = 0.0f;
+            }
+
+                if (Grounded)
 			{
 				// reset the fall timeout timer
 				_fallTimeoutDelta = FallTimeout;
